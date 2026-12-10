@@ -12,9 +12,11 @@
 </head>
 <body>
   <!-- Ambient background glow elements -->
-  <div class="ambient-glow glow-1"></div>
-  <div class="ambient-glow glow-2"></div>
-  <div class="ambient-glow glow-3"></div>
+  <div class="ambient-background" aria-hidden="true">
+    <div class="ambient-glow glow-1"></div>
+    <div class="ambient-glow glow-2"></div>
+    <div class="ambient-glow glow-3"></div>
+  </div>
 
   <!-- Navigation Header -->
   <header class="header" id="header">
@@ -60,7 +62,7 @@
             </svg>
           </a>
         </div>
-        <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation menu">
+        <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-menu">
           <span class="hamburger-bar"></span>
           <span class="hamburger-bar"></span>
           <span class="hamburger-bar"></span>
@@ -78,7 +80,7 @@
           <div class="hero-intro-header">
             <!-- Professional Profile Photo -->
             <div class="profile-photo-wrapper">
-              <div class="profile-photo-frame" title="Vedant Birajdar - Profile Photo">
+              <div class="profile-photo-frame" id="profile-photo-trigger" role="button" tabindex="0" aria-label="View profile photo in full size" title="Click to view profile photo">
                 <img 
                   src="./assets/profile/pfp.jpeg" 
                   alt="Vedant Birajdar" 
@@ -556,6 +558,19 @@
       <p>&copy; 2026 Vedant Birajdar. Built with clean HTML, CSS &amp; JavaScript. Modern Dark Theme.</p>
     </div>
   </footer>
+
+  <!-- Profile Photo Lightbox Popup -->
+  <div id="profile-photo-modal" class="profile-modal-backdrop" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Vedant Birajdar Profile Photo">
+    <button type="button" class="profile-modal-close-btn" id="profile-modal-close-btn" aria-label="Close profile photo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <line x1="18" y1="6" x2="6" y2="18"/>
+        <line x1="6" y1="6" x2="18" y2="18"/>
+      </svg>
+    </button>
+    <div class="profile-modal-content">
+      <img src="./assets/profile/pfp.jpeg" alt="Vedant Birajdar" class="profile-modal-img" id="profile-modal-img">
+    </div>
+  </div>
 
   <!-- Certificate Lightbox & PDF Viewer Modal -->
   <div id="cert-viewer-modal" class="cert-modal-backdrop" aria-hidden="true" role="dialog" aria-modal="true">

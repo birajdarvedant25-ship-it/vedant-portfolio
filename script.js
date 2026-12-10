@@ -55,6 +55,9 @@ document.addEventListener('DOMContentLoaded', () => {
   // Profile Image and Graceful Fallback
   const profileImg = document.getElementById('profile-user-image');
   const profileFallback = document.getElementById('profile-photo-fallback');
+  const profileTrigger = document.getElementById('profile-photo-trigger');
+  const profileModal = document.getElementById('profile-photo-modal');
+  const profileModalCloseBtn = document.getElementById('profile-modal-close-btn');
 
   if (profileImg && profileFallback) {
     profileImg.addEventListener('error', () => {
@@ -78,6 +81,47 @@ document.addEventListener('DOMContentLoaded', () => {
         profileFallback.style.display = 'none';
       }
     }
+  }
+
+  // Profile Photo Lightbox Controls
+  if (profileTrigger && profileModal && profileImg) {
+    const openProfileModal = () => {
+      if (profileImg.style.display === 'none' || profileImg.naturalWidth === 0) return;
+      profileModal.classList.add('active');
+      profileModal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    };
+
+    const closeProfileModal = () => {
+      if (!profileModal.classList.contains('active')) return;
+      profileModal.classList.remove('active');
+      profileModal.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    };
+
+    profileTrigger.addEventListener('click', openProfileModal);
+    profileTrigger.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openProfileModal();
+      }
+    });
+
+    if (profileModalCloseBtn) {
+      profileModalCloseBtn.addEventListener('click', closeProfileModal);
+    }
+
+    profileModal.addEventListener('click', (e) => {
+      if (e.target === profileModal || e.target.classList.contains('profile-modal-content')) {
+        closeProfileModal();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && profileModal.classList.contains('active')) {
+        closeProfileModal();
+      }
+    });
   }
 
   // Contact Form
@@ -415,27 +459,43 @@ document.addEventListener('DOMContentLoaded', () => {
   // 3. Mobile Navigation Drawer Toggle
   // =========================================================================
   if (navToggle && navMenu) {
+    const closeMobileMenu = () => {
+      navMenu.classList.remove('open');
+      navToggle.classList.remove('open');
+      navToggle.setAttribute('aria-expanded', 'false');
+    };
+
     navToggle.addEventListener('click', () => {
       const isOpen = navMenu.classList.toggle('open');
       navToggle.classList.toggle('open', isOpen);
-      navToggle.setAttribute('aria-expanded', isOpen);
+      navToggle.setAttribute('aria-expanded', String(isOpen));
     });
 
     navLinks.forEach(link => {
-      link.addEventListener('click', () => {
-        navMenu.classList.remove('open');
-        navToggle.classList.remove('open');
-        navToggle.setAttribute('aria-expanded', 'false');
-      });
+      link.addEventListener('click', closeMobileMenu);
+    });
+
+    navMenu.querySelectorAll('.nav-social-mobile a').forEach(link => {
+      link.addEventListener('click', closeMobileMenu);
     });
 
     document.addEventListener('click', (e) => {
       if (!navMenu.contains(e.target) && !navToggle.contains(e.target) && navMenu.classList.contains('open')) {
-        navMenu.classList.remove('open');
-        navToggle.classList.remove('open');
-        navToggle.setAttribute('aria-expanded', 'false');
+        closeMobileMenu();
       }
     });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && navMenu.classList.contains('open')) {
+        closeMobileMenu();
+      }
+    });
+
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 768 && navMenu.classList.contains('open')) {
+        closeMobileMenu();
+      }
+    }, { passive: true });
   }
 
   // =========================================================================
